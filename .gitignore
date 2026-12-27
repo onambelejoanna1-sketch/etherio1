@@ -1,2 +1,8 @@
+# Configuration contenant des mots de passe
+config/application-local.properties
 
+# Fichiers générés
 target/
+out/
+*.class
+*.log

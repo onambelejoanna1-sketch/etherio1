@@ -1,0 +1,11 @@
+# Copier ce fichier sous le nom application-local.properties,
+# puis remplacer les valeurs par celles de la base existante.
+
+server.port=8080
+
+spring.datasource.url=jdbc:mysql://127.0.0.1:3306/factures_devis?useUnicode=true&characterEncoding=utf8&serverTimezone=Africa/Douala
+spring.datasource.username=app_factures
+spring.datasource.password=ChangeMe_2026!
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.thymeleaf.cache=false

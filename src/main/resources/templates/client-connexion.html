@@ -1,0 +1,4 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etherio</title><link rel="stylesheet" href="/style.css"></head>
+<body class="login espace-client"><main class="card login-card"><h1>Espace client</h1><p>Consultez vos factures Etherio</p>
+<form method="post" action="/client/connexion"><label>Code client<input name="codeClient" required placeholder="CLI-0007"></label><label>Mot de passe<input type="password" name="motDePasse" required></label>
+<p class="error" th:if="${erreur}" th:text="${erreur}"></p><button>Voir mes factures</button></form></main></body></html>

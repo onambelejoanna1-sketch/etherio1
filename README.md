@@ -29,6 +29,14 @@ Importer `sql\factures_devis_complet.sql` dans MySQL :
 mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < sql\factures_devis_complet.sql
 ```
 
+Puis appliquer l'évolution R4 / R5 (sans perte de données, à faire aussi sur une base existante) :
+
+```cmd
+mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < sql\evolution_r4_r5.sql
+```
+
+Après cette mise à jour, lancer `mvn clean` une fois pour supprimer les anciennes classes compilées.
+
 ## Configurer une base existante
 
 Créer le fichier local de connexion :

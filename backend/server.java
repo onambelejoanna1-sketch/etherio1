@@ -21,7 +21,25 @@ public class server{
             ServerSocket gestionnaire_connexion = new ServerSocket();
             gestionnaire_connexion.bind(new InetSocketAddress("127.0.0.1", 13000));
             System.out.printf( "Sereur en marche..." );
-            Socket point_communication = gestionnaire_connexion.accept();
+            while(true){
+
+                Socket client = gestionnaire_connexion.accept();
+                new Thread(() -> servir(client)).start();
+
+            }
+
+        }catch(IOException e){
+
+            System.out.printf("Impossible de demarrer le serveur : %s\n", e.getMessage());
+
+        }
+
+    }
+
+    private static void servir(Socket connexion){
+
+        try(Socket point_communication = connexion){
+
 
             DataInputStream in = new DataInputStream(point_communication.getInputStream());
             DataOutputStream out = new DataOutputStream(point_communication.getOutputStream());
@@ -210,7 +228,7 @@ public class server{
                     short nombre_sections_supprimees = in.readShort();
                     for(int section_supprimee = 0; section_supprimee < nombre_sections_supprimees; section_supprimee++){
 
-                        short index_section_a_supprimer = 0;
+                        short index_section_a_supprimer = in.readShort();
                         System.out.printf("Retrait de la section : %d\n", index_section_a_supprimer);
 
                     }

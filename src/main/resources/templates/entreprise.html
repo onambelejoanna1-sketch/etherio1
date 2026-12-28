@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entreprise</title><link rel="stylesheet" href="/style.css"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1>Paramétrage de l'entreprise</h1>
+<form class="card form" method="post" action="/entreprise" enctype="multipart/form-data">
+<label>Raison sociale<input name="raison_sociale" required th:value="${e['raison_sociale']}"></label>
+<label>Sigle<input name="sigle" th:value="${e['sigle']}"></label>
+<label>Forme juridique et capital<input name="forme_juridique" maxlength="150" th:value="${e['forme_juridique']}"></label>
+<label>Slogan / activité<input name="slogan" maxlength="200" th:value="${e['slogan']}"></label>
+<label>NIU<input name="niu" th:value="${e['niu']}"></label>
+<label>RCCM<input name="rccm" th:value="${e['rccm']}"></label>
+<label>Adresse<textarea name="coordonnees" th:text="${e['coordonnees']}"></textarea></label>
+<label>Téléphone<input name="telephone" th:value="${e['telephone']}"></label>
+<label>Email<input type="email" name="email" th:value="${e['email']}"></label>
+<label>Site web<input name="site_web" maxlength="150" th:value="${e['site_web']}"></label>
+<label>Banque et RIB<input name="banque_et_rib" th:value="${e['banque_et_rib']}"></label>
+<label>Conditions des devis<textarea name="conditions" th:text="${e['conditions']}"></textarea></label>
+<label>Conditions des factures<textarea name="conditions_facture" th:text="${e['conditions_facture']}"></textarea></label>
+<label>Signataire<input name="signataire" maxlength="100" th:value="${e['signataire']}"></label>
+<label><span th:text="${e['logo'] == null ? 'Logo (aucun)' : 'Logo (enregistré)'}"></span><input type="file" name="logo" accept="image/png,image/jpeg"></label>
+<label><span th:text="${e['cachet'] == null ? 'Cachet (aucun)' : 'Cachet (enregistré)'}"></span><input type="file" name="cachet" accept="image/png,image/jpeg"></label>
+<label><span th:text="${e['signature'] == null ? 'Signature (aucune)' : 'Signature (enregistrée)'}"></span><input type="file" name="signature" accept="image/png,image/jpeg"></label>
+<button>Enregistrer</button></form></main></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etherio</title><link rel="stylesheet" href="/style.css"></head>
+<body class="espace-client"><nav><strong>Espace client</strong><form method="post" action="/client/deconnexion"><button>Déconnexion</button></form></nav>
+<main><h1>Mes factures</h1><p th:if="${#lists.isEmpty(factures)}">Aucune facture émise pour le moment.</p>
+<table th:unless="${#lists.isEmpty(factures)}"><tr><th>Numéro</th><th>Statut</th><th>Total TTC</th><th>Réglé</th><th>Reste à payer</th><th>Échéance</th><th></th></tr>
+<tr th:each="f : ${factures}"><td th:text="${f['numero']}"></td><td th:text="${f['statut']}"></td><td th:text="${f['total_ttc']}"></td><td th:text="${f['total_regle']}"></td><td th:text="${f['reste_a_payer']}"></td><td th:text="${f['date_echeance']}"></td>
+<td><a th:href="@{/client/factures/{id}/pdf(id=${f['id_document_facture']})}">PDF</a></td></tr></table></main></body></html>

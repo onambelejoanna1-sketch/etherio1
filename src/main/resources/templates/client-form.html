@@ -1,1 +1,11 @@
-<!doctype html><html lang="fr"><head><meta charset="UTF-8"><title>Nouveau client</title><link rel="stylesheet" href="/style.css"></head><body><header th:replace="~{fragments :: nav}"></header><main><h1>Nouveau client</h1><form class="card form" method="post" action="/clients"><label>Code client<input name="codeClient" required placeholder="CLI-0026"></label><label>Type<select name="typeClient"><option>PERSONNE_MORALE</option><option>PERSONNE_PHYSIQUE</option></select></label><label>Nom<input name="nomClient" required></label><label>NIU<input name="niuClient"></label><label>Téléphone<input name="telephone"></label><label>Email<input type="email" name="email"></label><button type="submit">Enregistrer</button></form></main></body></html>
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Client</title><link rel="stylesheet" href="/style.css"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1 th:text="${edition ? 'Modifier le client' : 'Nouveau client'}"></h1>
+<form class="card form" method="post" th:action="${edition} ? @{/clients/{c}/modifier(c=${client.codeClient})} : @{/clients}">
+<label>Code client<input name="codeClient" required placeholder="CLI-0026" th:value="${client.codeClient}" th:readonly="${edition}"></label>
+<label>Type<select name="typeClient"><option th:each="t : ${ {'PERSONNE_MORALE','PERSONNE_PHYSIQUE'} }" th:value="${t}" th:text="${t}" th:selected="${t == client.typeClient}"></option></select></label>
+<label>Nom<input name="nomClient" required th:value="${client.nomClient}"></label>
+<label>NIU<input name="niuClient" th:value="${client.niuClient}"></label>
+<label>Téléphone<input name="telephone" th:value="${client.telephone}"></label>
+<label>Email<input type="email" name="email" th:value="${client.email}"></label>
+<button>Enregistrer</button></form></main></body></html>

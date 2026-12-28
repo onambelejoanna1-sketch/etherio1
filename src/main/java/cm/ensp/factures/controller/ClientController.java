@@ -1,5 +1,6 @@
 package cm.ensp.factures.controller;
 
+import cm.ensp.factures.config.Droits;
 import cm.ensp.factures.model.Client;
 import cm.ensp.factures.repository.ClientRepository;
 import jakarta.servlet.http.HttpSession;
@@ -24,8 +25,29 @@ public class ClientController {
     }
 
     @GetMapping("/nouveau")
-    public String nouveau(HttpSession session) {
-        return nonConnecte(session) ? "redirect:/connexion" : "client-form";
+    public String nouveau(HttpSession session, Model model) {
+        Droits.exiger(session, "COMMERCIAL");
+        model.addAttribute("client", new Client("", "PERSONNE_MORALE", "", "", "", "", false));
+        model.addAttribute("edition", false);
+        return "client-form";
+    }
+
+    @GetMapping("/{code}/modifier")
+    public String modifier(@PathVariable String code, HttpSession session, Model model) {
+        Droits.exiger(session, "COMMERCIAL");
+        model.addAttribute("client", clients.trouver(code));
+        model.addAttribute("edition", true);
+        return "client-form";
+    }
+
+    @PostMapping("/{code}/modifier")
+    public String enregistrer(@PathVariable String code, @RequestParam String typeClient,
+                              @RequestParam String nomClient, @RequestParam(required = false) String niuClient,
+                              @RequestParam(required = false) String telephone, @RequestParam(required = false) String email,
+                              HttpSession session) {
+        Droits.exiger(session, "COMMERCIAL");
+        clients.modifier(new Client(code, typeClient, nomClient, niuClient, telephone, email, false));
+        return "redirect:/clients";
     }
 
     @PostMapping
@@ -33,14 +55,14 @@ public class ClientController {
                         @RequestParam String nomClient, @RequestParam(required = false) String niuClient,
                         @RequestParam(required = false) String telephone, @RequestParam(required = false) String email,
                         HttpSession session) {
-        if (nonConnecte(session)) return "redirect:/connexion";
+        Droits.exiger(session, "COMMERCIAL");
         clients.creer(new Client(codeClient, typeClient, nomClient, niuClient, telephone, email, false));
         return "redirect:/clients";
     }
 
     @PostMapping("/{code}/archiver")
     public String archiver(@PathVariable String code, HttpSession session) {
-        if (nonConnecte(session)) return "redirect:/connexion";
+        Droits.exiger(session, "COMMERCIAL");
         clients.archiver(code);
         return "redirect:/clients";
     }

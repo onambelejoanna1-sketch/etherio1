@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Article</title><link rel="stylesheet" href="/style.css"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1 th:text="${edition ? 'Modifier l’article' : 'Nouvel article'}"></h1>
+<form class="card form" method="post" th:action="${edition} ? @{/articles/{r}/modifier(r=${article.refArticle})} : @{/articles}">
+<label>Référence<input name="refArticle" required th:value="${article.refArticle}" th:readonly="${edition}"></label>
+<label>Désignation<input name="designation" required th:value="${article.designation}"></label>
+<label>Nature<select name="natureArticle"><option th:each="n : ${ {'FOURNITURE','MAIN_OEUVRE','SERVICE'} }" th:value="${n}" th:text="${n}" th:selected="${n == article.natureArticle}"></option></select></label>
+<label>Prix HT<input type="number" name="prixCatalogueHt" min="0.01" step="0.01" required th:value="${article.prixCatalogueHt}"></label>
+<label>Unité<select name="codeUnite"><option th:each="u : ${unites}" th:value="${u}" th:text="${u}" th:selected="${u == article.codeUnite}"></option></select></label>
+<label>Famille<select name="codeFamille"><option th:each="f : ${familles}" th:value="${f}" th:text="${f}" th:selected="${f == article.codeFamille}"></option></select></label>
+<button>Enregistrer</button></form></main></body></html>

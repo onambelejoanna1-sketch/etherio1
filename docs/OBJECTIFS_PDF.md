@@ -8,16 +8,7 @@
 | Authentification | Session + BCrypt | En place |
 | Clients | Liste, recherche, création, archivage | En place |
 | Catalogue | Consultation et recherche | En place |
-| Éditeur de devis | Prévu dans l'application web | À terminer |
-| Cycle des documents | Procédures SQL disponibles | Intégration à terminer |
-| Numérotation sans trou | `emettre_document` | SQL disponible |
-| Montant en lettres | Fonction MySQL | SQL disponible |
-| Règlements | Tables, vue et triggers | Intégration à terminer |
-| Avoirs | Procédure SQL | Intégration à terminer |
-| PDF | Dépendance et emplacement prévus | À terminer |
-| Tableau de bord | Liste de documents en place | À compléter |
-| Journal d'audit | Table SQL disponible | À compléter côté application |
-| Tests CT-01 à CT-06 | À automatiser | À terminer |
+| Objectifs R4 et R5 | Voir `docs/R4_R5.md` | Code écrit, à valider sur MySQL |
 
 ## Critère final
 

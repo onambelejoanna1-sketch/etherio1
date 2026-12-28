@@ -28,6 +28,13 @@ public class TotalLabel{
         total_en_lettres.setText(ecrire_en_lettre(valeur).trim());
 
     }
+    // Remplace Math.powExact, absent de Java 21.
+    private static long puissance( long base, int exposant ){
+        long r = 1;
+        for( int i = 0; i < exposant; i++ ) r = Math.multiplyExact( r, base );
+        return r;
+    }
+
     static public String ecrire_en_lettre( long valeur ){
 
         if( valeur <= 0 )
@@ -54,8 +61,8 @@ public class TotalLabel{
 
         while( puissance_de_dix >= 0 ){
 
-            long chiffre = valeur / Math.powExact( 10L, puissance_de_dix );
-            valeur -= chiffre * Math.powExact( 10L, puissance_de_dix );
+            long chiffre = valeur / puissance( 10L, puissance_de_dix );
+            valeur -= chiffre * puissance( 10L, puissance_de_dix );
 
             if( chiffre > 0 ){
 
@@ -74,14 +81,14 @@ public class TotalLabel{
 
                     if( chiffre == 1 ){
 
-                        int le_dix_en_question = (int)( valeur / Math.powExact( 10L, puissance_de_dix - 1 ) );
+                        int le_dix_en_question = (int)( valeur / puissance( 10L, puissance_de_dix - 1 ) );
                         resultat.append( dixs[ le_dix_en_question ] );
                         resultat.append( " " );
 
                         centaine += le_dix_en_question + 10;
 
                         puissance_de_dix -= 1;
-                        valeur -= le_dix_en_question * Math.powExact( 10L, puissance_de_dix );
+                        valeur -= le_dix_en_question * puissance( 10L, puissance_de_dix );
 
 
                         rang_dans_la_centaine -= 1;
@@ -89,8 +96,8 @@ public class TotalLabel{
                     }
                     else if( chiffre == 7 ){
 
-                        int unite = ( int )( valeur / Math.powExact( 10L, puissance_de_dix - 1 ) );
-                        if( unite > 1 )
+                        int unite = ( int )( valeur / puissance( 10L, puissance_de_dix - 1 ) );
+                        if( unite != 1 )
                             resultat.append( "soixante" + "-" + dixs[ unite ] );
                         else
                             resultat.append( "soixante et onze" );
@@ -100,24 +107,21 @@ public class TotalLabel{
                         centaine += unite + 70;
 
                         puissance_de_dix -= 1;
-                        valeur -= unite * Math.powExact( 10L, puissance_de_dix );
+                        valeur -= unite * puissance( 10L, puissance_de_dix );
 
                         rang_dans_la_centaine -= 1;
 
                     }
                     else if( chiffre == 9 ){
 
-                        int unite = ( int )( valeur / Math.powExact( 10L, puissance_de_dix - 1 ) );
-                        if( unite > 1 )
-                            resultat.append( "quatre-vingt" + "-" + dixs[ unite ] );
-                        else
-                            resultat.append( "quatre-vingt et onze" );
+                        int unite = ( int )( valeur / puissance( 10L, puissance_de_dix - 1 ) );
+                        resultat.append( "quatre-vingt" + "-" + dixs[ unite ] );
                         resultat.append( " " );
 
                         centaine += unite + 90;
 
                         puissance_de_dix -= 1;
-                        valeur -= unite * Math.powExact( 10L,  puissance_de_dix );
+                        valeur -= unite * puissance( 10L,  puissance_de_dix );
 
                         rang_dans_la_centaine -= 1;
 
@@ -137,7 +141,7 @@ public class TotalLabel{
 
                     if( centaine > 0 && centaine % 100 > 0 ){
 
-                        if( chiffre > 1 )
+                        if( chiffre > 1 || centaine % 100 == 80 )
                             resultat.setCharAt( resultat.length() - 1, '-' );
                         else
                             resultat.append( "et " );
@@ -148,7 +152,7 @@ public class TotalLabel{
                         resultat.append( chiffres[ ( int )chiffre - 1 ] + " " );
                     else{
 
-                        if( puissance_de_dix == 0 )
+                        if( puissance_de_dix == 0 || centaine > 0 )
                             resultat.append( "un" + " " );
 
                     }

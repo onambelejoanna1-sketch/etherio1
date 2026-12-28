@@ -1,1 +1,33 @@
-<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Totaux</title><link rel="stylesheet" href="/style.css"></head><body><header th:replace="~{fragments :: nav}"></header><main><h1>Totaux du document</h1><section class="card" th:if="${document}"><p>Document : <strong th:text="${document.numero ?: 'Brouillon'}"></strong></p><p>Statut : <strong th:text="${document.statut}"></strong></p><p><form method="post" th:if="${document.statut == 'BROUILLON'}" th:action="@{/documents/{id}/emettre(id=${document.idDocument})}"><button type="submit">Émettre le document</button></form> <a class="button" th:href="@{/documents/{id}/pdf(id=${document.idDocument})}">Télécharger le PDF</a></p><dl><dt>Total HT brut</dt><dd th:text="${document.totalHtBrut}"></dd><dt>Remise</dt><dd th:text="${document.remise}"></dd><dt>Net HT</dt><dd th:text="${document.netHt}"></dd><dt>TVA</dt><dd th:text="${document.montantTva}"></dd><dt>Total TTC</dt><dd class="total" th:text="${document.totalTtc}"></dd></dl></section></main></body></html>
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><link rel="stylesheet" href="/style.css"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1 th:text="${document.typeDocument + ' ' + (document.numero ?: '(brouillon)')}"></h1>
+<section class="card"><p>Statut : <strong th:text="${document.statut}"></strong></p>
+<dl><dt>Total HT brut</dt><dd th:text="${document.totalHtBrut}"></dd><dt>Remise</dt><dd th:text="${document.remise}"></dd><dt>Net HT</dt><dd th:text="${document.netHt}"></dd><dt>TVA</dt><dd th:text="${document.montantTva}"></dd><dt>Total TTC</dt><dd class="total" th:text="${document.totalTtc}"></dd><dt>En lettres</dt><dd th:text="${lettres}"></dd></dl>
+<div class="actions">
+<a class="button" th:href="@{/documents/{id}/pdf(id=${document.idDocument})}">Télécharger le PDF</a>
+<th:block th:if="${document.statut == 'BROUILLON' && document.typeDocument != 'AVOIR' && (document.typeDocument == 'DEVIS' ? commercial : comptable)}">
+  <a class="button" th:href="@{/editeur(type=${document.typeDocument},id=${document.idDocument})}">Modifier</a>
+  <form method="post" th:action="@{/documents/{id}/emettre(id=${document.idDocument})}"><button>Émettre</button></form>
+</th:block>
+<th:block th:if="${document.typeDocument == 'DEVIS' && commercial}">
+  <form method="post" th:action="@{/documents/{id}/dupliquer(id=${document.idDocument})}"><button>Dupliquer</button></form>
+</th:block>
+<th:block th:if="${document.statut == 'ENVOYE' && commercial}">
+  <form method="post" th:action="@{/documents/{id}/statut(id=${document.idDocument})}"><button name="statut" value="ACCEPTE">Accepté</button> <button class="danger" name="statut" value="REFUSE">Refusé</button></form>
+</th:block>
+<form th:if="${document.statut == 'ACCEPTE' && (commercial || comptable)}" method="post" th:action="@{/documents/{id}/convertir(id=${document.idDocument})}">
+  <label>Échéance <input type="date" name="echeance" required th:value="${echeanceParDefaut}"></label> <label>Part à facturer (%) <input type="number" name="pourcentage" value="100" min="0.01" max="100" step="0.01" required></label> <button>Convertir en facture</button></form>
+</div></section>
+
+<section class="card" th:if="${document.typeDocument == 'FACTURE' && document.statut != 'BROUILLON'}">
+<h2>Règlements</h2>
+<p>Réglé : <strong th:text="${solde['total_regle']}"></strong> — Reste à payer : <strong th:text="${solde['reste_a_payer']}"></strong></p>
+<table><tr><th>Numéro</th><th>Date</th><th>Montant</th><th>Mode</th><th>Référence</th></tr>
+<tr th:each="r : ${reglements}"><td th:text="${r['num_reglement']}"></td><td th:text="${r['date_reglement']}"></td><td th:text="${r['montant']}"></td><td th:text="${r['mode_paiement']}"></td><td th:text="${r['reference_paiement']}"></td></tr></table>
+<form class="form" th:if="${comptable && (document.statut == 'EMISE' || document.statut == 'PART_PAYEE')}" method="post" th:action="@{/documents/{id}/reglements(id=${document.idDocument})}">
+<label>Montant<input type="number" name="montant" min="0.01" step="0.01" required></label>
+<label>Mode<select name="mode"><option>ESPECES</option><option>VIREMENT</option><option>CHEQUE</option><option>MOBILE_MONEY</option><option>CARTE</option></select></label>
+<label>Référence<input name="reference"></label><button>Enregistrer le règlement</button></form>
+<form class="form" th:if="${comptable && document.statut != 'ANNULEE_AVOIR'}" method="post" th:action="@{/documents/{id}/avoir(id=${document.idDocument})}">
+<h2>Avoir (annulation totale)</h2><label>Motif<input name="motif" required maxlength="255"></label><button class="danger">Émettre l'avoir</button></form>
+</section></main></body></html>

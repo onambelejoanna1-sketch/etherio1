@@ -288,6 +288,6 @@ CREATE INDEX idx_client_nom ON CLIENT(nom_client);
 CREATE INDEX idx_reglement_date ON REGLEMENT(date_reglement);
 
 -- Compte de développement : à remplacer par un mot de passe hors Git en production.
-CREATE USER IF NOT EXISTS 'app_factures'@'%' IDENTIFIED BY 'ChangeMe_2026!';
-GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE ON factures_devis.* TO 'app_factures'@'%';
+CREATE USER IF NOT EXISTS 'app_factures'@'localhost' IDENTIFIED BY 'ChangeMe_2026!';
+GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE ON factures_devis.* TO 'app_factures'@'localhost';
 FLUSH PRIVILEGES;

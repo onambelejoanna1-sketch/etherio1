@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Éditeur</title><link rel="stylesheet" href="/style.css"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1 th:text="${(id == null ? 'Nouveau ' : 'Modifier le ') + (type == 'DEVIS' ? 'devis' : 'document (facture)')}"></h1>
+<form id="editeur" class="card" th:attr="data-type=${type},data-id=${id}">
+<div class="grille">
+<label>Client<select id="codeClient" required><option th:each="c : ${clients}" th:value="${c['code_client']}" th:text="${c['code_client'] + ' - ' + c['nom_client']}"></option></select></label>
+<label>TVA<select id="codeTaux"><option th:each="t : ${taux}" th:value="${t['code_taux']}" th:text="${t['libelle_taux']}"></option></select></label>
+<label>Remise (%)<input id="tauxRemise" type="number" min="0" max="100" step="0.01" value="0"></label>
+<label>Remise (montant)<input id="montantRemise" type="number" min="0" step="1" value="0"></label>
+<label th:if="${type == 'DEVIS'}">Validité (jours)<input id="dureeValidite" type="number" min="1" value="30"></label>
+<label th:if="${type == 'FACTURE'}">Échéance<input id="echeance" type="date"></label>
+<label>Exonéré <input id="exonere" type="checkbox"></label>
+<label>Motif d'exonération<input id="motifExoneration"></label>
+</div>
+<div id="sections"></div>
+<button type="button" id="ajouterSection">+ Section</button>
+<dl><dt>Total HT brut</dt><dd id="total_ht_brut">0</dd><dt>Remise</dt><dd id="remise">0</dd><dt>Net HT</dt><dd id="net_ht">0</dd><dt>TVA</dt><dd id="montant_tva">0</dd><dt>Total TTC</dt><dd class="total" id="total_ttc">0</dd></dl>
+<p class="error" id="erreur"></p>
+<button type="submit">Enregistrer le brouillon</button>
+</form>
+<select id="modeleArticles" hidden><option value="">— article —</option><option th:each="a : ${articles}" th:value="${a['ref_article']}" th:attr="data-nature=${a['nature_article']},data-prix=${a['prix_catalogue_ht']}" th:text="${a['designation']}"></option></select>
+<script src="/editeur.js"></script></main></body></html>

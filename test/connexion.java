@@ -1,5 +1,7 @@
 package test;
+import backend.ClientFactures;
 import javax.swing.BorderFactory;
+import javax.swing.SwingWorker;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -25,6 +27,37 @@ public class connexion extends JFrame {
     private final JButton se_connecter_button = new JButton("Se connecter");
     private final JButton quitter_button = new JButton("Quitter");
 
+    private ClientFactures client;
+    private String role;
+
+    public ClientFactures client() { return client; }
+    public String role() { return role; }
+
+    /** Envoie la commande CONNEXION au serveur ; le serveur vérifie le hachage bcrypt dans la base. */
+    private void se_connecter() {
+        final String login = login_field.getText().trim();
+        final String mot_de_passe = new String(mot_de_passe_field.getPassword());
+        se_connecter_button.setEnabled(false);
+        message_label.setText("Connexion en cours...");
+        new SwingWorker<ClientFactures.Reponse, Void>() {
+            ClientFactures cl;
+            @Override protected ClientFactures.Reponse doInBackground() throws Exception {
+                cl = new ClientFactures(System.getenv().getOrDefault("SERVEUR_HOTE", "127.0.0.1"), Integer.parseInt(System.getenv().getOrDefault("SERVEUR_PORT", "13000")));
+                return cl.appeler("CONNEXION", login, mot_de_passe);
+            }
+            @Override protected void done() {
+                se_connecter_button.setEnabled(true);
+                try {
+                    ClientFactures.Reponse r = get();
+                    if (r.ok) { client = cl; String[] p = r.texte().split("\t"); role = p[0]; message_label.setText("Connecté : " + p[1] + " (" + p[0] + ")"); mot_de_passe_field.setText(""); }
+                    else { message_label.setText(r.message); try { cl.close(); } catch (Exception e) { } }
+                } catch (Exception e) {
+                    message_label.setText("Serveur injoignable.");
+                }
+            }
+        }.execute();
+    }
+
     public connexion() {
         super("Connexion");
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -39,6 +72,10 @@ public class connexion extends JFrame {
         pack();
         setMinimumSize(new Dimension(420, 220));
         setLocationRelativeTo(null);
+
+        se_connecter_button.addActionListener(e -> se_connecter());
+        mot_de_passe_field.addActionListener(e -> se_connecter());
+        quitter_button.addActionListener(e -> System.exit(0));
     }
 
     private JPanel build_login_panel() {

@@ -14,32 +14,30 @@ import java.io.DataInputStream;
 
 public class server{
 
+    // Serveur de simulation (prototype des écrans). Un fil d'exécution par client.
     public static void main(){
 
         try{
 
             ServerSocket gestionnaire_connexion = new ServerSocket();
             gestionnaire_connexion.bind(new InetSocketAddress("127.0.0.1", 13000));
-            System.out.printf( "Sereur en marche..." );
-            while(true){
-
-                Socket client = gestionnaire_connexion.accept();
-                new Thread(() -> servir(client)).start();
-
+            System.out.println( "Serveur en marche..." );
+            while( true ){
+                final Socket client = gestionnaire_connexion.accept();
+                new Thread( () -> servir( client ) ).start();
             }
 
         }catch(IOException e){
 
-            System.out.printf("Impossible de demarrer le serveur : %s\n", e.getMessage());
+            System.out.printf("Impossible de démarrer le serveur : %s\n", e.getMessage());
 
         }
 
     }
 
-    private static void servir(Socket connexion){
+    static void servir( Socket point_communication ){
 
-        try(Socket point_communication = connexion){
-
+        try{
 
             DataInputStream in = new DataInputStream(point_communication.getInputStream());
             DataOutputStream out = new DataOutputStream(point_communication.getOutputStream());
